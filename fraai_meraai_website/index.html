@@ -720,14 +720,38 @@
       { name: "Mystical Sugarpop", price: "R65", description: "beskrywing.", image: "images/Mystical-Sugarpop.webp.jpg" }
     ];
 
+    function createBraceletProducts(imageNames) {
+      return imageNames.map((imageName) => ({
+        name: imageName
+          .replace(/\.(?:webp\.)?jpg$|\.webp$/i, "")
+          .replace(/[-_]+/g, " ")
+          .replace(/\b[a-z]/g, (letter) => letter.toUpperCase()),
+        category: "bracelet",
+        price: "Voeg prys by",
+        description: "Stainless steel.",
+        image: `images/${imageName}`
+      }));
+    }
+
     // Vervang die n, p, b en i met goud of s.
     const goldJewelryProducts = [
       { name: "Goudhalssnoer-voorbeeld", category: "necklace", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: "", emoji: "📿" },
-      { name: "Goudarmband-voorbeeld", category: "bracelet", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: "", emoji: "✨" },
       { name: "Goudbedel-voorbeeld", category: "other", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: "", emoji: "💎" },
-      { name: "Goudjuweel-voorbeeld 01", category: "earrings", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 1, "gold") },
-      { name: "Goudjuweel-voorbeeld 02", category: "earrings", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 2, "gold") },
-      { name: "Goudjuweel-voorbeeld 03", category: "earrings", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 3, "gold") },
+      { name: "Gold Chunky Medium Sleepers Earrings", 
+      category: "earrings", 
+      price: "R140", 
+      description: "Stainless steel, size medium, allergy-free.", 
+      image: "images/gold-chunky-medium-sleepers-earrings.webp.jpeg"},
+      { name: "Goudjuweel-voorbeeld 02", 
+      category: "earrings", 
+      price: "Voeg prys by", 
+      description: "Vervang met jou juweel se beskrywing.", 
+      image: sampleCatalogImage("jewelry", 2, "gold") },
+      { name: "Goudjuweel-voorbeeld 03", 
+      category: "earrings", 
+      price: "Voeg prys by", 
+      description: "Vervang met jou juweel se beskrywing.", 
+      image: sampleCatalogImage("jewelry", 3, "gold") },
       { name: "Goudjuweel-voorbeeld 04", category: "necklace", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 4, "gold") },
       { name: "Goudjuweel-voorbeeld 05", category: "necklace", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 5, "gold") },
       { name: "Goudjuweel-voorbeeld 06", category: "necklace", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 6, "gold") },
@@ -789,8 +813,37 @@
         category: "bracelet",
         price: "R150",
         description: "Stainless steel",
-        image: "images/molten-bloom-bangle.webp.jpg",
+        image: "images/molten-bloom-cuff-bangle.webp.jpg",
       },
+      ...createBraceletProducts([
+        "CH-bangle.webp.jpg",
+        "CZ-roman-numerical-crossover-bangle.webp.jpg",
+        "Cz-daisy-bangle.webp.jpg",
+        "arabian-night-cz-bangle.webp.jpg",
+        "austrian-stone-roman-numeric-bangle.webp.jpg",
+        "cartier-panther-bangle.webp.jpg",
+        "chloe-bangle.webp.jpg",
+        "coral-pearl-cuff-bangle.webp.jpg",
+        "crimson-daisy-cuff-bangle.webp.jpg",
+        "crystal-circle-bangle.webp.jpg",
+        "cz-crystal-buckle-bangle.webp.jpg",
+        "cz-hexagon-bangle.webp.jpg",
+        "ella-cz-buckle-bangle.webp.jpg",
+        "gold-butterfly-cz-bangle.webp.jpg",
+        "gold-cartier-bangle.webp.jpg",
+        "gold-inlaid-cz-cross-bangle.jpg",
+        "golden-daisy-cuff-bangle.webp.jpg",
+        "golden-inlaid-cz-bangle.WEBP.jpg",
+        "large-link-chain-bangle.jpg",
+        "louise-cz-bangle.webp.jpg",
+        "love-chanel-bangle.webp.jpg",
+        "moon-aura-bangle.webp.jpg",
+        "onyx-pave-duo-bangle.webp.jpg",
+        "pink-heart-cz-bangle.webp.jpg",
+        "red-heart-cz-bangle.webp.jpg",
+        "rhea-buckle-bangle.webp.jpg",
+        "sovereign-gold-cuff.webp.jpg"
+      ]),
       
       { name: "Gold Blue Oval Ring",
        category: "ring", 
@@ -929,15 +982,21 @@
       { name: "Silwerjuweel-voorbeeld 03", category: "earrings", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 3, "silver") },
       { name: "Silwerjuweel-voorbeeld 04", category: "necklace", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 4, "silver") },
       { name: "Silwerjuweel-voorbeeld 05", category: "necklace", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 5, "silver") },
-      { name: "Silwerjuweel-voorbeeld 06", category: "bracelet", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 6, "silver") },
-      { name: "Silwerjuweel-voorbeeld 07", category: "bracelet", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 7, "silver") },
-      { name: "Silwerjuweel-voorbeeld 08", category: "bracelet", price: "Voeg prys by", description: "Vervang met jou juweel se beskrywing.", image: sampleCatalogImage("jewelry", 8, "silver") },
-      { name: "Silwerjuweel-voorbeeld 09",
-       category: "bracelet", 
-       price: "Voeg prys by", 
-       description: "Vervang met jou juweel se beskrywing.", 
-       image: sampleCatalogImage("jewelry", 9, "silver") 
-      },
+      ...createBraceletProducts([
+        "Cross-knot-bangle.webp.jpg",
+        "anphia-cz-bangle.webp.jpg",
+        "butterfly-cz-bangle.webp.jpg",
+        "emerald-cutbar-bangle.webp.jpg",
+        "eternity-cz-bangle.webp.jpg",
+        "fringe-bangle.webp.jpg",
+        "inlaid-cz-bangle.webp.jpg",
+        "orchid-mist-cuff-bangle.webp.jpg",
+        "orielle-galaxy-bangle.webp.jpg",
+        "rectangular-cz-bangle.webp.jpg",
+        "emerald-bezel-tennis-bracelet.webp.jpg",
+        "silver-green-princess-bangle.webp.jpg",
+        "silver-lion-head-bangle.webp.jpg"
+      ]),
       { name: "All round CZ Ring", 
       category: "ring", 
       price: "R160", 
